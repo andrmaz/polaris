@@ -14,6 +14,39 @@ import {
     projectSection
 } from "../styles/layout.css";
 
+const projects = [
+    {
+        name: 'Concierge',
+        repo: 'concierge',
+        description: 'A financial assistant prototype with evaluations, tracing, and personal data masking'
+    },
+    {
+        name: 'Software Factory',
+        repo: 'software-factory',
+        description: 'A Mastra Factory setup that uses coding agents to turn issues into reviewed pull requests'
+    },
+    {
+        name: 'Cortex',
+        repo: 'cortex',
+        description: 'Organizational knowledge retrieval for AI tools'
+    },
+    {
+        name: 'Blend',
+        repo: 'blend',
+        description: 'An AI-assisted workspace for team scheduling, form routing, and workflows'
+    },
+    {
+        name: 'Swarm',
+        repo: 'swarm',
+        description: 'A multi-agent orchestrator for issue management'
+    },
+    {
+        name: 'Kaizen',
+        repo: 'kaizen',
+        description: 'A TypeScript utilities library for AI applications'
+    }
+]
+
 const AboutPage = () => {
     return (
         <Layout pageTitle="About Me">
@@ -31,40 +64,18 @@ const AboutPage = () => {
             </p>
             <section className={projectSection} aria-label="Public projects">
                 <p className={projectIntro}>
-                    Open source is an important part of how I learn and build, and I'm always glad
-                    to collaborate with others. My public projects include:
+                    Open source is how I share what I'm building and learning. Here are some of my
+                    recent projects on GitHub:
                 </p>
                 <ul className={projectList}>
-                    <li className={projectItem}>
-                        <a className={projectLink} href="https://github.com/andrmaz/cortex">
-                            <span className={projectName}>Cortex</span>
-                            <span className={projectDescription}>
-                                Organizational knowledge retrieval for AI tools
-                            </span>
-                        </a>
-                    </li>
-                    <li className={projectItem}>
-                        <a className={projectLink} href="https://github.com/andrmaz/swarm">
-                            <span className={projectName}>Swarm</span>
-                            <span className={projectDescription}>
-                                A multi-agent orchestrator for issue management
-                            </span>
-                        </a>
-                    </li>
-                    <li className={projectItem}>
-                        <a className={projectLink} href="https://github.com/andrmaz/kaizen">
-                            <span className={projectName}>Kaizen</span>
-                            <span className={projectDescription}>
-                                A TypeScript utilities library for AI applications
-                            </span>
-                        </a>
-                    </li>
-                    <li className={projectItem}>
-                        <a className={projectLink} href="https://github.com/andrmaz/fitbeat">
-                            <span className={projectName}>Fitbeat</span>
-                            <span className={projectDescription}>A training-monitoring app</span>
-                        </a>
-                    </li>
+                    {projects.map(({name, repo, description}) => (
+                        <li key={repo} className={projectItem}>
+                            <a className={projectLink} href={`https://github.com/andrmaz/${repo}`}>
+                                <span className={projectName}>{name}</span>
+                                <span className={projectDescription}>{description}</span>
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </section>
             <p className={aboutClosing}>

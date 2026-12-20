@@ -17,6 +17,10 @@ import {
 } from '../styles/books.css'
 import {intro, sectionHeader, sectionTitle} from '../styles/layout.css'
 
+const coverOrigin = 'https://covers.openlibrary.org'
+const hasCovers = books.some(book => book.openLibraryCoverId)
+const coverUrl = (id: number, size: 'M' | 'L') => `${coverOrigin}/b/id/${id}-${size}.jpg?default=false`
+
 const BooksPage = () => (
     <Layout pageTitle="Books">
         <p className={intro}>A personal bookshelf, one book at a time.</p>
@@ -27,17 +31,18 @@ const BooksPage = () => (
             </div>
             {books.length > 0 ? (
                 <ul className={shelfList} role="list">
-                    {books.map(book => (
+                    {books.map((book, index) => (
                         <li key={book.goodreadsUrl}>
                             <a className={bookLink} href={book.goodreadsUrl}>
                                 <div className={`${bookCover} ${coverTones[book.cover]}`} aria-hidden="true">
                                     <span className={coverTitle}>{book.title}</span>
-                                    {book.coverId && (
+                                    {book.openLibraryCoverId && (
                                         <img
                                             className={coverImage}
-                                            src={`https://covers.openlibrary.org/b/id/${book.coverId}-L.jpg?default=false`}
+                                            src={coverUrl(book.openLibraryCoverId, 'M')}
+                                            srcSet={`${coverUrl(book.openLibraryCoverId, 'L')} 2x`}
                                             alt=""
-                                            loading="lazy"
+                                            loading={index < 3 ? 'eager' : 'lazy'}
                                             onError={event => { event.currentTarget.hidden = true }}
                                         />
                                     )}
@@ -51,13 +56,20 @@ const BooksPage = () => (
                     ))}
                 </ul>
             ) : <p className={bookAuthor}>No books on the shelf yet.</p>}
-            {books.some(book => book.coverId) && (
-                <p className={coverCredit}>Cover images from <a href="https://openlibrary.org/">Open Library</a>.</p>
+            {hasCovers && (
+                <p className={coverCredit}>
+                    Covers from <a href="https://openlibrary.org/">Open Library</a>.
+                </p>
             )}
         </section>
     </Layout>
 )
 
-export const Head = () => <Seo title="Books"/>
+export const Head = () => (
+    <>
+        <Seo title="Books"/>
+        {hasCovers && <link rel="preconnect" href={coverOrigin}/>}
+    </>
+)
 
 export default BooksPage
