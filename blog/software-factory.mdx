@@ -1,0 +1,31 @@
+---
+title: "Software Factory: From GitHub Issue to Reviewed Pull Request"
+date: "2026-12-20"
+slug: "software-factory"
+---
+
+With a coding assistant, I usually start by opening a session and explaining what needs to change. But if the work already has a GitHub issue, why repeat that context in a chat? [Software Factory](https://github.com/andrmaz/software-factory) is my setup for exploring a different starting point: bring the issue into a workflow where an agent can investigate it, propose a plan, and prepare a pull request for review.
+
+The interesting part isn't whether an agent can write the patch. It's whether someone who wasn't in the session can pick up the work and decide if the patch should merge.
+
+## What Software Factory does
+
+The repository contains the server and configuration for [Mastra Factory](https://factory.mastra.ai/), not a new coding agent. The Factory runs separately from the application repositories it works on. You connect a repository, choose a model provider, and enable GitHub issue sync for the work you want to bring in.
+
+Issue sync and agent execution are separate steps. A synced issue shows up in **Work → Intake**; selecting **Investigate** starts a session you can follow. That distinction matters: an issue appearing in a queue doesn't mean an agent should have permission to act on it immediately. For a first run, I'd rather choose the issue myself and see how well the workflow handles it.
+
+## Start with something small
+
+Say the README sends new contributors straight to the dev server command but never tells them how to check their changes. I'd write an issue that asks for a short section explaining the checks the repository actually provides. The acceptance criteria are concrete: verify commands against the project scripts or CI, say where to run them, and keep the change limited to the README.
+
+1. **Investigate.** Have the agent read the README, project scripts, and CI configuration. The plan should say which checks it found and where it will document them.
+2. **Review the plan.** If it proposes adding a new script or reorganizing the README, send it back. Neither is needed to solve the issue.
+3. **Implement and review.** Inspect the pull request against the original issue. A one-file diff is easy to check: are the commands correct, and would a new contributor know what to do next?
+
+The issue, plan, and diff each answer a different question: what needs to change, how will we change it, and what actually changed? Keeping those answers separate makes it easier to catch a bad assumption before it becomes a patch.
+
+## Keep control at the merge
+
+An issue is useful context, not a grant of authority. I would start with one repository, give the integration only the access it needs, and run agent commands in a sandbox. I'd also keep branch protection and human review in place. A sandbox limits where commands run; it doesn't tell you whether a diff is correct or in scope. Those are still review decisions.
+
+For me, the test isn't how many issues the Factory can pick up. It's whether a maintainer can go from issue to plan to pull request without reconstructing the agent's reasoning from a chat transcript. A README fix is enough to find out where that handoff still needs work.

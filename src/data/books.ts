@@ -3,7 +3,7 @@ interface Book {
     subtitle?: string
     author: string
     goodreadsUrl: string
-    coverId?: number
+    openLibraryCoverId?: number
     cover: 'ochre' | 'pine' | 'clay'
 }
 
@@ -12,7 +12,7 @@ export const books: readonly Book[] = [
         title: 'Thinking, Fast and Slow',
         author: 'Daniel Kahneman',
         goodreadsUrl: 'https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow',
-        coverId: 13775637,
+        openLibraryCoverId: 13775637,
         cover: 'ochre'
     },
     {
@@ -20,7 +20,7 @@ export const books: readonly Book[] = [
         subtitle: 'Things That Gain from Disorder',
         author: 'Nassim Nicholas Taleb',
         goodreadsUrl: 'https://www.goodreads.com/book/show/13530973-antifragile',
-        coverId: 9180157,
+        openLibraryCoverId: 9180157,
         cover: 'pine'
     },
     {
@@ -28,7 +28,7 @@ export const books: readonly Book[] = [
         subtitle: 'The Psychology of Persuasion',
         author: 'Robert B. Cialdini',
         goodreadsUrl: 'https://www.goodreads.com/book/show/28815',
-        coverId: 47633,
+        openLibraryCoverId: 47633,
         cover: 'clay'
     }
 ]

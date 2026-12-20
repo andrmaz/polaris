@@ -51,11 +51,11 @@ for each post under `/blog/`, and the home page shows the three newest posts.
 ## Books
 
 Edit `src/data/books.ts` to update the shelf at `/books/`. Entries display in
-list order. Each has a title, author, Goodreads URL, and fallback cover color
-(`ochre`, `pine`, or `clay`), plus an optional subtitle. Set `coverId` to an
-[Open Library cover ID](https://openlibrary.org/dev/docs/api/covers) to display
-the edition's artwork. If no ID is set or the image fails to load, the shelf
-uses a typographic cover instead.
+list order. Each has a title, author, Goodreads link destination, and fallback
+cover color (`ochre`, `pine`, or `clay`), plus an optional subtitle. Set
+`openLibraryCoverId` to an [Open Library cover ID](https://openlibrary.org/dev/docs/api/covers)
+to display the edition's artwork. If no ID is set or the image fails to load,
+the shelf uses a typographic cover instead.
 
 ## 🚀 Quick start (Netlify)
 
