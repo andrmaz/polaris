@@ -1,6 +1,6 @@
 import {globalStyle, style} from '@vanilla-extract/css'
 
-const colors = {
+export const colors = {
     background: '#faf9f6',
     text: '#20252b',
     secondary: '#53646a',
@@ -9,7 +9,7 @@ const colors = {
     codeBackground: '#efeee9'
 }
 
-const headingFont = 'Georgia, Cambria, "Times New Roman", serif'
+export const headingFont = 'Georgia, Cambria, "Times New Roman", serif'
 
 globalStyle('*, *::before, *::after', {
     boxSizing: 'border-box'

@@ -47,6 +47,9 @@ const Layout = ({pageTitle, children}: PropsWithChildren<Props>) => {
                                 <Link to="/blog/" className={navLink} activeClassName={activeNavLink} partiallyActive>Posts</Link>
                             </li>
                             <li>
+                                <Link to="/books/" className={navLink} activeClassName={activeNavLink}>Books</Link>
+                            </li>
+                            <li>
                                 <Link to="/about/" className={navLink} activeClassName={activeNavLink}>About</Link>
                             </li>
                         </ul>
